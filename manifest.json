@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Twemoji Replacer",
+  "version": "1.0.0",
+  "description": "Replace emoji on every page with Twemoji (jdecked v17.0.3). Assets bundled locally, dynamic content supported, per-site toggle.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage", "activeTab"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Twemoji：点击在此站停用 / 启用",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["twemoji.min.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/svg/*.svg"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
